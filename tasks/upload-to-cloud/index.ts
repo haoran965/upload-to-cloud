@@ -76,7 +76,8 @@ export default async function (
   const fileExtension = path.extname(filePath);
   
   // Get API key from environment
-  const apiKey = context.OOMOL_LLM_ENV.apiKey;
+  const apiKey = await context.getOomolToken();
+  
   if (!apiKey) {
     throw new Error("OOMOL_API_KEY environment variable is not set");
   }
@@ -84,7 +85,7 @@ export default async function (
   try {
     // Step 1: 初始化分片上传
     const initResponse = await fetch(
-      "https://console.oomol.com/api/tasks/files/remote-cache/init",
+      "https://llm.oomol.com/api/tasks/files/remote-cache/init",
       {
         method: "POST",
         headers: {
@@ -142,7 +143,7 @@ export default async function (
 
     // Step 3: 获取最终文件URL
     const finalResponse = await fetch(
-      `https://console.oomol.com/api/tasks/files/remote-cache/${upload_id}/url`,
+      `https://llm.oomol.com/api/tasks/files/remote-cache/${upload_id}/url`,
       {
         method: "GET",
         headers: {
